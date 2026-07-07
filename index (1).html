@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio 5000 Mastery — Max's Learning Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e13; --panel:#121722; --panel2:#171e2c; --line:#232c3f;
+  --txt:#dbe4f3; --dim:#8494ad;
+  --ab-red:#e31837; --amber:#ffb000; --green:#27d17f; --blue:#4da3ff;
+  --radius:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,14,19,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:10px 16px;overflow-x:auto;white-space:nowrap}
+nav .logo{font-family:'JetBrains Mono',monospace;font-weight:800;color:var(--ab-red);margin-right:12px;font-size:14px}
+nav a{color:var(--dim);font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px}
+nav a:hover{color:var(--txt);background:var(--panel2);text-decoration:none}
+#progressPill{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);border:1px solid var(--line);border-radius:20px;padding:5px 12px;background:var(--panel)}
+
+/* HERO */
+header{padding:56px 20px 40px;max-width:1100px;margin:0 auto}
+.rung{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);margin-bottom:14px}
+.rung::before,.rung::after{content:"";height:1px;background:var(--line);flex:1}
+h1{font-family:'JetBrains Mono',monospace;font-size:clamp(26px,5vw,44px);font-weight:800;line-height:1.15}
+h1 .red{color:var(--ab-red)}
+header p.sub{color:var(--dim);margin-top:12px;max-width:640px}
+.leds{display:flex;gap:18px;margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
+.led{display:flex;align-items:center;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%}
+.dot.g{background:var(--green);box-shadow:0 0 8px var(--green)}
+.dot.a{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.dot.r{background:var(--ab-red);box-shadow:0 0 8px var(--ab-red)}
+
+/* LAYOUT */
+main{max-width:1100px;margin:0 auto;padding:0 20px 90px}
+section{margin-top:52px}
+h2{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:800;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+h2 .tag{font-size:10px;letter-spacing:1.5px;color:var(--bg);background:var(--amber);padding:3px 8px;border-radius:4px;font-weight:800}
+h2 .tag.red{background:var(--ab-red);color:#fff}
+h2 .tag.green{background:var(--green)}
+h2 .tag.blue{background:var(--blue)}
+.note{color:var(--dim);font-size:13.5px;margin-bottom:16px}
+h3{font-size:15px;font-weight:700;margin:22px 0 8px;color:var(--amber);font-family:'JetBrains Mono',monospace}
+
+/* TABLES */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+th{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.chip{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 8px;border-radius:5px;border:1px solid var(--line);color:var(--dim);margin:1px 2px}
+.chip.v{color:var(--green);border-color:rgba(39,209,127,.4)}
+.chip.s{color:var(--amber);border-color:rgba(255,176,0,.4)}
+.diff{color:var(--amber);font-family:'JetBrains Mono',monospace;letter-spacing:1px}
+
+/* PHASE CARDS */
+.phase{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);margin-bottom:14px;overflow:hidden}
+.phase>button{all:unset;display:flex;width:100%;align-items:center;gap:14px;padding:15px 18px;cursor:pointer;box-sizing:border-box}
+.phase>button:hover{background:var(--panel2)}
+.pnum{font-family:'JetBrains Mono',monospace;font-weight:800;color:var(--ab-red);font-size:13px;min-width:34px}
+.ptitle{font-weight:700;flex:1}
+.pmeta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
+.chev{color:var(--dim);transition:transform .2s}
+.phase.open .chev{transform:rotate(90deg)}
+.pbody{display:none;padding:4px 18px 18px;border-top:1px solid var(--line)}
+.phase.open .pbody{display:block}
+.pbody p{color:var(--dim);font-size:13.5px;margin:10px 0}
+.pbody strong{color:var(--txt)}
+
+/* CHECKLIST */
+.check{display:flex;align-items:flex-start;gap:10px;padding:7px 4px;border-radius:8px;cursor:pointer;user-select:none}
+.check:hover{background:rgba(255,255,255,.03)}
+.check input{margin-top:3px;accent-color:var(--green);width:15px;height:15px;flex-shrink:0}
+.check span{font-size:13.5px}
+.check input:checked+span{color:var(--dim);text-decoration:line-through}
+.barwrap{height:10px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:10px 0 18px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--ab-red),var(--amber),var(--green));transition:width .3s}
+
+/* SEARCH */
+#search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px 14px;font-family:'JetBrains Mono',monospace;font-size:13px;margin-bottom:14px}
+#search:focus{outline:none;border-color:var(--amber)}
+.hideRow{display:none!important}
+
+.warn{border:1px solid rgba(227,24,55,.45);background:rgba(227,24,55,.07);border-radius:var(--radius);padding:14px 16px;font-size:13.5px;color:var(--txt);margin:14px 0}
+.warn b{color:var(--ab-red)}
+footer{max-width:1100px;margin:0 auto;padding:26px 20px 50px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace}
+@media(max-width:640px){table{min-width:560px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">S5K://MAX</span>
+  <a href="#lab">Lab Setup</a>
+  <a href="#library">Library</a>
+  <a href="#phases">Curriculum</a>
+  <a href="#links">Topic Links</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#master">Master Table</a>
+  <a href="#checklist">Checklist</a>
+  <span id="progressPill">0% DONE</span>
+</nav>
+
+<header>
+  <div class="rung mono">RUNG 000 &nbsp;//&nbsp; MAIN ROUTINE</div>
+  <h1>ALLEN-BRADLEY <span class="red">STUDIO 5000</span><br>BEGINNER → EXPERT</h1>
+  <p class="sub">Complete self-study portal: free lab software, phase-wise curriculum, direct video &amp; manual links per topic, schedules, and a progress tracker that saves in your browser. Built for Mahesh (Max) Parmar — July 2026.</p>
+  <div class="leds mono">
+    <div class="led"><span class="dot g"></span>VERIFIED LINK</div>
+    <div class="led"><span class="dot a"></span>SEARCH LINK (always current)</div>
+    <div class="led"><span class="dot r"></span>PAID (optional)</div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= LAB ================= -->
+<section id="lab">
+  <h2><span class="tag red">STEP 0</span> LAB SETUP — SOFTWARE FIRST</h2>
+  <p class="note">There is <b>no permanently free Studio 5000</b>. The free loop: learn on CCW simulator (free forever) → do real Logix work on the 30-day Temporary Activation + FactoryTalk Echo trial → renew via distributor.</p>
+  <div class="tblwrap"><table>
+    <tr><th>Tool</th><th>Cost</th><th>What it gives you</th><th>Link</th></tr>
+    <tr><td><b>Connected Components Workbench (CCW)</b></td><td><span class="chip v">FREE</span></td><td>Full AB IDE + built-in Micro850 simulator (v12+). Ladder, FBD, ST</td><td><a href="https://www.rockwellautomation.com/en-us/support/product/product-downloads.html" target="_blank">Rockwell Downloads</a></td></tr>
+    <tr><td><b>Studio 5000 — 30-Day Temporary Activation</b></td><td><span class="chip v">FREE 30d</span></td><td>The real thing. Ask distributor for <span class="mono">"30-Day TA: Studio 5000 Full + Logix Emulate + FactoryTalk Echo"</span></td><td><a href="https://theautomationschool.com/free-and-trial-a-b-plc-programming-software/" target="_blank">How-to guide ✅</a></td></tr>
+    <tr><td><b>FactoryTalk Logix Echo (trial)</b></td><td><span class="chip v">FREE trial</span></td><td>Full-fidelity emulated ControlLogix 5580 / CompactLogix 5380 — download real .ACD, no hardware</td><td><a href="https://www.rockwellautomation.com/en-us/products/software/factorytalk/designsuite/logix-echo.html" target="_blank">Echo page ✅</a> · <a href="https://www.dmcinfo.com/blog/15859/getting-started-with-factorytalk-logix-echo/" target="_blank">Setup walkthrough ✅</a></td></tr>
+    <tr><td><b>FactoryTalk View Studio ME demo</b></td><td><span class="chip v">FREE 90d</span></td><td>HMI development + test runtime</td><td>via distributor TA</td></tr>
+    <tr><td><b>RSLogix 500 / Micro Starter Lite</b></td><td><span class="chip v">FREE</span></td><td>Legacy AB (MicroLogix 1000/1100)</td><td><a href="https://theautomationblog.com/" target="_blank">Automation Blog guide</a></td></tr>
+    <tr><td><b>PLC Fiddle</b></td><td><span class="chip v">FREE</span></td><td>Browser ladder practice, zero install</td><td><a href="https://www.plcfiddle.com" target="_blank">plcfiddle.com</a></td></tr>
+    <tr><td><b>OpenPLC</b></td><td><span class="chip v">FREE</span></td><td>Open-source IEC 61131-3 runtime</td><td><a href="https://openplcproject.com" target="_blank">openplcproject.com</a></td></tr>
+    <tr><td><b>Wireshark</b></td><td><span class="chip v">FREE</span></td><td>EtherNet/IP / CIP packet analysis</td><td><a href="https://www.wireshark.org" target="_blank">wireshark.org</a></td></tr>
+    <tr><td><b>Factory I/O</b></td><td><span class="chip" style="color:var(--ab-red);border-color:rgba(227,24,55,.5)">PAID</span></td><td>3D factory simulation, connects to Emulate/Echo — best paid item for Phase 9</td><td><a href="https://factoryio.com" target="_blank">factoryio.com</a></td></tr>
+  </table></div>
+  <div class="warn"><b>Note:</b> Pirated Studio 5000 installs are a malware + legal risk in industrial work. The legal free path above covers everything.</div>
+</section>
+
+<!-- ================= LIBRARY ================= -->
+<section id="library">
+  <h2><span class="tag blue">CORE</span> FREE RESOURCE LIBRARY</h2>
+  <h3>// The two documents that cover everything</h3>
+  <div class="tblwrap"><table>
+    <tr><th>Document</th><th>Covers</th><th>Direct PDF</th></tr>
+    <tr><td class="mono"><b>1756-RM003</b></td><td>Every instruction (XIC → FAL) — theory + examples. The instruction bible</td><td><a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/rm/1756-rm003_-en-p.pdf" target="_blank">Open PDF ✅</a></td></tr>
+    <tr><td class="mono"><b>1756-PM001</b></td><td>Logix 5000 Common Procedures — projects, tasks, tags, program design</td><td><a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/pm/1756-pm001_-en-e.pdf" target="_blank">Open PDF ✅</a></td></tr>
+    <tr><td class="mono">Literature Library</td><td>Every Rockwell manual, free. Search by pub number (ENET-UM001, 1756-RM095…)</td><td><a href="https://literature.rockwellautomation.com" target="_blank">literature.rockwellautomation.com ✅</a></td></tr>
+  </table></div>
+
+  <h3>// Publication numbers to memorize (all free in Literature Library)</h3>
+  <div class="tblwrap"><table>
+    <tr><th>Pub No.</th><th>Covers</th></tr>
+    <tr><td class="mono">1756-PM001</td><td>Logix 5000 Common Procedures — the bible</td></tr>
+    <tr><td class="mono">1756-RM003</td><td>General Instructions Reference — every instruction</td></tr>
+    <tr><td class="mono">1756-PM004 / PM007 / PM010</td><td>I/O · structured text · program design</td></tr>
+    <tr><td class="mono">1756-RM006</td><td>PIDE / process control</td></tr>
+    <tr><td class="mono">1756-PM019</td><td>Import/Export (L5X — you already use this)</td></tr>
+    <tr><td class="mono">ENET-UM001 / ENET-AP001</td><td>EtherNet/IP configuration + network design</td></tr>
+    <tr><td class="mono">1756-RM095</td><td>GuardLogix safety reference</td></tr>
+    <tr><td class="mono">MOTION-UM003</td><td>Motion configuration (Kinetix)</td></tr>
+    <tr><td class="mono">PROCES-RM series</td><td>PlantPAx / batch / ISA-88</td></tr>
+  </table></div>
+
+  <h3>// YouTube channels (primary video learning)</h3>
+  <div class="tblwrap"><table>
+    <tr><th>Channel</th><th>Best for</th><th>Link</th></tr>
+    <tr><td><b>Shane Welcher — Online PLC Support</b></td><td>Best free Studio 5000 series, start to finish</td><td><a href="https://www.youtube.com/playlist?list=PLUi5cdVq3wTDudg2_Xo345jLCyl07bFMO" target="_blank">Main playlist ✅</a></td></tr>
+    <tr><td><b>RealPars</b></td><td>Fundamentals, sensors, wiring, concepts</td><td><a href="https://www.youtube.com/@realpars" target="_blank">Channel</a></td></tr>
+    <tr><td><b>Tim Wilborne (TW Controls)</b></td><td>Hands-on wiring, MicroLogix, troubleshooting</td><td><a href="https://www.youtube.com/@TimWilborne" target="_blank">Channel</a></td></tr>
+    <tr><td><b>SolisPLC</b></td><td>Studio 5000 + FactoryTalk View ME</td><td><a href="https://www.youtube.com/@SolisPLC" target="_blank">Channel</a> · <a href="https://www.solisplc.com/tutorials" target="_blank">Written tutorials ✅</a></td></tr>
+    <tr><td><b>The Automation Blog</b></td><td>CCW, Micro800 sim, PanelView, downloads</td><td><a href="https://theautomationblog.com" target="_blank">Site ✅</a></td></tr>
+    <tr><td><b>PLCGurus.NET</b></td><td>Free Studio 5000 basics series</td><td><a href="https://www.plcgurus.net/free-studio-5000-training-now/" target="_blank">Free series ✅</a></td></tr>
+    <tr><td><b>plcprofessor</b></td><td>Long-form classic PLC theory + RSLogix</td><td><a href="https://www.youtube.com/results?search_query=plcprofessor" target="_blank">Channel 🔎</a></td></tr>
+    <tr><td><b>ACC Automation</b></td><td>Full written CCW / Micro800 course series</td><td><a href="https://accautomation.ca" target="_blank">accautomation.ca</a></td></tr>
+  </table></div>
+
+  <h3>// Community & code</h3>
+  <div class="tblwrap"><table>
+    <tr><th>Resource</th><th>Why</th><th>Link</th></tr>
+    <tr><td>PLCTalk forum</td><td>20+ years of solved AB problems</td><td><a href="https://www.plctalk.net" target="_blank">plctalk.net</a></td></tr>
+    <tr><td>r/PLC</td><td>Modern community, careers + technical</td><td><a href="https://www.reddit.com/r/PLC/" target="_blank">reddit.com/r/PLC</a></td></tr>
+    <tr><td>Rockwell Sample Code</td><td>Official free sample projects & AOIs</td><td><a href="https://www.google.com/search?q=rockwell+sample+code+library" target="_blank">Find it 🔎</a></td></tr>
+    <tr><td>pylogix / libplctag / OpenPLC (GitHub)</td><td>Study AB comms + IEC 61131 code (ties into your max-plc-explorer); search "L5X" for parsers & sample projects</td><td><a href="https://github.com/dmroeder/pylogix" target="_blank">pylogix</a> · <a href="https://github.com/libplctag/libplctag" target="_blank">libplctag</a> · <a href="https://github.com/search?q=L5X" target="_blank">L5X search</a></td></tr>
+    <tr><td>Rockwell Knowledgebase (free tier)</td><td>Official tech notes & troubleshooting</td><td><a href="https://rockwellautomation.custhelp.com" target="_blank">custhelp.com</a></td></tr>
+    <tr><td>PlantPAx Process Library</td><td>Free professional AOI library — study how pros structure AOIs</td><td><a href="https://www.google.com/search?q=rockwell+process+library+plantpax+download" target="_blank">Find it 🔎</a></td></tr>
+  </table></div>
+
+  <h3>// Paid — only if worth it</h3>
+  <div class="tblwrap"><table>
+    <tr><th>Item</th><th>Why</th></tr>
+    <tr><td>Udemy — Paul Lynn: <b>PLC Fundamentals (Level 1)</b> + <b>Applied Logic (Level 2)</b></td><td>Widely rated the best structured beginner path (~₹500 on sale)</td></tr>
+    <tr><td>Udemy — Shane Welcher RSLogix/Studio 5000 (20+ hrs)</td><td>Extended version of his free playlist</td></tr>
+    <tr><td>Factory I/O</td><td>3D machine simulation for Phase 9 projects</td></tr>
+    <tr><td>SolisPLC / RealPars memberships</td><td>Good, but their free YouTube content covers ~80%</td></tr>
+  </table></div>
+
+  <div class="warn" style="border-color:rgba(39,209,127,.45);background:rgba(39,209,127,.06)"><b style="color:var(--green)">How to use this portal:</b> follow Steps 1→7 in the Topic Links section in order. For each row: watch the video → read the RM003/PM001 section → build it in Echo/CCW → note the gotcha → tick it off in the Checklist below. <b style="color:var(--green)">Employable milestone:</b> all Phase 1–7 boxes + 3 projects = "Studio 5000 programmer" on your resume, with proof.</div>
+</section>
+
+<!-- ================= PHASES ================= -->
+<section id="phases">
+  <h2><span class="tag">PLAN</span> 10-PHASE CURRICULUM</h2>
+  <p class="note">Click a phase to expand. With your 1–2 yrs field experience, Phases 1–2 and 8 are revision speed.</p>
+
+  <div class="phase"><button onclick="tog(this)"><span class="pnum">P1</span><span class="ptitle">PLC Fundamentals</span><span class="pmeta">★ · 3 days</span><span class="chev">▶</span></button>
+  <div class="pbody"><p><strong>Topics:</strong> What is a PLC, scan cycle, CPU/PSU/chassis, DI/DO/AI/AO, sinking vs sourcing, sensors (PNP/NPN, prox, photoeye), actuators, 4-20mA / 0-10V, comms overview.</p>
+  <p><strong>Practice:</strong> Draw I/O wiring for start/stop motor + prox sensor. List I/O of your Colgate burst-test panel from memory.</p>
+  <p><strong>Quiz:</strong> Sinking vs sourcing? Why 4-20mA and not 0-20mA? What happens in one scan?</p></div></div>
+
+  <div class="phase"><button onclick="tog(this)"><span class="pnum">P2</span><span class="ptitle">Electrical Fundamentals</span><span class="pmeta">★ · 4 days</span><span class="chev">▶</span></button>
+  <div class="pbody"><p><strong>Topics:</strong> Relay logic, contactors, MCC, DOL vs star-delta, VFD basics (PowerFlex 525), E-stop categories, safety interlocks, reading electrical drawings.</p>
+  <p><strong>Practice:</strong> Convert a relay start/stop + interlock circuit into ladder. Use your own Q001826 drawing set — best resource you own.</p></div></div>
+
+  <div class="phase"><button onclick="tog(this)"><span class="pnum">P3</span><span class="ptitle">Studio 5000 Basics</span><span class="pmeta">★★ · 1.5 wks</span><span class="chev">▶</span></button>
+  <div class="pbody"><p><strong>Topics:</strong> Install/TA, project creation, controller families (5580/5380/5069), tasks (continuous/periodic/event), programs, routines, controller vs program tags, data types, alias tags, UDT intro, AOI intro, RSLinx/FT Linx, download/upload/online edits.</p>
+  <p><strong>Project:</strong> Rebuild your TUBE_BURST_5069 structure from scratch in Echo — 7 routines, IOMap in/out pattern. Articulate why isolated IOMap routines make slot changes painless.</p></div></div>
+
+  <div class="phase"><button onclick="tog(this)"><span class="pnum">P4</span><span class="ptitle">Ladder Instruction Mastery</span><span class="pmeta">★★★ · 4 wks</span><span class="chev">▶</span></button>
+  <div class="pbody"><p><strong>Method:</strong> 1756-RM003 + videos. Per instruction: theory → build in Echo → break it → note the gotcha.</p>
+  <p><strong>Order:</strong> Bit (XIC XIO OTE OTL OTU ONS) → Timers/Counters (TON TOF RTO CTU CTD RES) → Compare (EQU…LIM) → Move (MOV COP CPS FLL CLR) → Math (CPT, scaling) → Program control (JSR RET JMP LBL MCR) → File/array (FAL FSC, FIFO/LIFO, SQO SQI SQC, indirect addressing) → Strings → PID/PIDE, MSG, GSV/SSV.</p>
+  <p><strong>Gotchas to log:</strong> OTL survives power cycle · TOF inversion confusion · RES on RTO · COP vs CPS · divide-by-zero minor faults · MCR doesn't stop timers · .POS/.LEN management.</p>
+  <p><strong>Mini-projects:</strong> Flasher, 3-motor sequenced start, FIFO batch queue, SQO traffic light.</p></div></div>
+
+  <div class="phase"><button onclick="tog(this)"><span class="pnum">P5</span><span class="ptitle">Advanced Programming</span><span class="pmeta">★★★★ · 3 wks</span><span class="chev">▶</span></button>
+  <div class="pbody"><p><strong>Topics:</strong> Modular design, UDT design rules (packing, naming, versioning), AOI development (Input vs InOut params, EnableIn), state machine pattern, alarm/fault handling (first-out capture), diagnostics (GSV Module objects), startup/shutdown sequences.</p>
+  <p><strong>Project:</strong> Reusable <b>Valve AOI</b> (open/close feedback, travel timeout, fault latch, interlock) + <b>Motor AOI</b>. Refactor your Colgate 29-rung Sequence routine into a formal state machine.</p></div></div>
+
+  <div class="phase"><button onclick="tog(this)"><span class="pnum">P6</span><span class="ptitle">Communications</span><span class="pmeta">★★★★ · 2.5 wks</span><span class="chev">▶</span></button>
+  <div class="pbody"><p><strong>Topics:</strong> EtherNet/IP implicit vs explicit, RPI, connections/multicast, CIP object model, Produced/Consumed tags, MSG instruction, PLC↔PLC, PLC↔PowerFlex (add-on profiles, datalinks), Modbus via gateway/MSG, ControlNet/DeviceNet awareness.</p>
+  <p><strong>Project:</strong> Two Echo controllers exchanging Produced/Consumed + MSG fallback. Capture in Wireshark; identify Class 1 vs Class 3.</p></div></div>
+
+  <div class="phase"><button onclick="tog(this)"><span class="pnum">P7</span><span class="ptitle">HMI &amp; SCADA (FactoryTalk)</span><span class="pmeta">★★★ · 3 wks</span><span class="chev">▶</span></button>
+  <div class="pbody"><p><strong>Topics:</strong> FTView ME (PanelView Plus), FTView SE (distributed, HMI servers/clients), FT Linx, tag-based alarms (ALMD/ALMA) vs FTAE, Historian basics, global objects, parameter files. Note: PV800 = CCW, PV Plus = FTView ME.</p>
+  <p><strong>Project:</strong> Full ME application for the tube burst machine — overview, manual, auto sequence with step display, alarms, trends.</p></div></div>
+
+  <div class="phase"><button onclick="tog(this)"><span class="pnum">P8</span><span class="ptitle">Industrial Networks</span><span class="pmeta">★★ · 1 wk (revision for you)</span><span class="chev">▶</span></button>
+  <div class="pbody"><p><strong>Topics:</strong> IP/subnets, VLANs, Stratix (Cisco) managed switches, IGMP snooping (critical for EtherNet/IP multicast), NAT (1783-NATR / Teltonika), DHCP/BootP, DLR rings, Wireshark for CIP.</p>
+  <p><strong>Practice:</strong> Sniff Echo traffic, decode a Forward Open.</p></div></div>
+
+  <div class="phase"><button onclick="tog(this)"><span class="pnum">P9</span><span class="ptitle">Real Industrial Projects</span><span class="pmeta">★★★★ · 6 wks</span><span class="chev">▶</span></button>
+  <div class="pbody"><p>Build in Echo (+ Factory I/O if bought). Each with full spec → I/O list → UDT/AOI design → state machine → HMI → FAT doc:</p>
+  <p>1. Conveyor with accumulation + jam detection · 2. Tank level PIDE control · 3. Pump lead/lag/standby rotation · 4. Batch mixing (ISA-88 phases: fill→mix→heat→drain) · 5. Traffic light (SQO vs state machine — do both) · 6. Elevator (3-floor, call queue) · 7. Filling/packaging line · 8. Compressor/boiler sequencing · 9. Power monitoring via MSG to energy meters (your day job, the Rockwell way).</p></div></div>
+
+  <div class="phase"><button onclick="tog(this)"><span class="pnum">P10</span><span class="ptitle">Expert Topics</span><span class="pmeta">★★★★★ · ongoing</span><span class="chev">▶</span></button>
+  <div class="pbody"><p><strong>Topics:</strong> GuardLogix / safety task / dual-channel / safety signature · Motion (Kinetix, MSO/MAM/MAJ, cams) · PlantPAx + ISA-88 / ISA-95 / ISA-18.2 alarm management · ControlLogix redundancy · Cybersecurity (IEC 62443, CIP Security, segmentation — pairs with your VPN work) · IEC 61131-3 formally.</p></div></div>
+</section>
+
+<!-- ================= TOPIC LINKS ================= -->
+<section id="links">
+  <h2><span class="tag green">LINKS</span> TOPIC-WISE DIRECT LINKS</h2>
+  <p class="note">🟢 = verified direct link · 🟡 = one-click search that opens the current best results (never goes dead). Type below to filter any table row.</p>
+  <input id="search" type="text" placeholder="&gt; filter topics… e.g. timer, AOI, MSG, alarm" oninput="filterRows(this.value)">
+
+  <h3>// Step 1 — Fundamentals</h3>
+  <div class="tblwrap"><table class="filterable">
+    <tr><th>Topic</th><th>🎬 Video</th><th>📄 Document</th></tr>
+    <tr><td>What is a PLC / scan cycle</td><td><a href="https://www.youtube.com/results?search_query=realpars+what+is+a+plc" target="_blank">RealPars: What is a PLC 🟡</a></td><td><a href="https://www.solisplc.com/allen-bradley-plc-training" target="_blank">SolisPLC AB hub 🟢</a></td></tr>
+    <tr><td>DI/DO/AI/AO · sinking-sourcing</td><td><a href="https://www.youtube.com/results?search_query=realpars+sinking+sourcing+plc" target="_blank">Sinking vs sourcing 🟡</a></td><td><a href="https://www.google.com/search?q=sinking+vs+sourcing+PLC+wiring+pdf" target="_blank">Wiring PDF 🟡</a></td></tr>
+    <tr><td>4-20mA / analog scaling</td><td><a href="https://www.youtube.com/results?search_query=realpars+4-20ma+explained" target="_blank">4-20mA explained 🟡</a></td><td><a href="https://www.google.com/search?q=instrumentationtools+4-20ma+basics" target="_blank">instrumentationtools 🟡</a></td></tr>
+    <tr><td>Relay logic · contactors · starters</td><td><a href="https://www.youtube.com/results?search_query=tim+wilborne+motor+starter+plc+wiring" target="_blank">Tim Wilborne 🟡</a></td><td><a href="https://www.google.com/search?q=star+delta+starter+control+circuit+pdf" target="_blank">Star-delta PDF 🟡</a></td></tr>
+    <tr><td>VFD basics (PowerFlex 525)</td><td><a href="https://www.youtube.com/results?search_query=powerflex+525+setup+studio+5000" target="_blank">PF525 setup 🟡</a></td><td><a href="https://www.google.com/search?q=520-UM001+powerflex+525+user+manual+pdf" target="_blank">520-UM001 🟡</a></td></tr>
+  </table></div>
+
+  <h3>// Step 2 — Studio 5000 environment</h3>
+  <div class="tblwrap"><table class="filterable">
+    <tr><th>Topic</th><th>🎬 Video</th><th>📄 Document</th></tr>
+    <tr><td>FactoryTalk Echo setup</td><td><a href="https://www.youtube.com/results?search_query=factorytalk+logix+echo+setup+tutorial" target="_blank">Echo setup 🟡</a></td><td><a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/9310-gr001_-en-p.pdf" target="_blank">Echo Getting Results 🟢</a> · <a href="https://www.dmcinfo.com/blog/15859/getting-started-with-factorytalk-logix-echo/" target="_blank">DMC walkthrough 🟢</a></td></tr>
+    <tr><td>CCW + Micro850 simulator</td><td><a href="https://theautomationblog.com/use-ccw-micro800-plc-simulator/" target="_blank">Automation Blog video 🟢</a></td><td><a href="https://www.realpars.com/blog/micro800-simulator" target="_blank">RealPars sim article 🟢</a></td></tr>
+    <tr><td>Free/trial AB software list</td><td>—</td><td><a href="https://theautomationschool.com/free-and-trial-a-b-plc-programming-software/" target="_blank">Automation School guide 🟢</a></td></tr>
+    <tr><td>Tasks · programs · routines</td><td><a href="https://www.youtube.com/results?search_query=online+plc+support+studio+5000+tasks+programs+routines" target="_blank">Welcher structure 🟡</a></td><td><a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/pm/1756-pm001_-en-e.pdf" target="_blank">1756-PM001 🟢</a></td></tr>
+    <tr><td>Tags · data types · alias tags</td><td><a href="https://www.youtube.com/results?search_query=online+plc+support+alias+tags+studio+5000" target="_blank">Alias tags 🟡</a></td><td><a href="https://www.learncontrolsystems.com/L18%20-%20Studio%205000%20Logix%20Basics%20-%20Lab%20Manual.pdf" target="_blank">Basics Lab manual PDF 🟢</a></td></tr>
+  </table></div>
+
+  <h3>// Step 3 — Ladder instructions</h3>
+  <div class="tblwrap"><table class="filterable">
+    <tr><th>Instruction group</th><th>🎬 Video</th><th>📄 Document</th></tr>
+    <tr><td class="mono"><b>XIC · XIO · OTE</b></td><td><a href="https://www.youtube.com/watch?v=lzPuUKNvQA8" target="_blank">Welcher bit instructions 🟢</a> · <a href="https://www.youtube.com/watch?v=VvbA4_TfVCQ" target="_blank">XIC/XIO basics 🟢</a> · <a href="https://www.youtube.com/watch?v=Hi75tc7CT3o" target="_blank">Start/Stop build 🟢</a></td><td><a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/rm/1756-rm003_-en-p.pdf" target="_blank">RM003 ch.1 🟢</a> · <a href="https://www.solisplc.com/tutorials/plc-programming-tutorial-allen-bradley-training-in-rslogix-5000-ladder-logic-basics-for-beginners" target="_blank">SolisPLC basics 🟢</a></td></tr>
+    <tr><td class="mono"><b>OTL · OTU · ONS · OSR/OSF</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+OTL+OTU+ONS+instruction" target="_blank">OTL OTU ONS 🟡</a></td><td>RM003 ch.1</td></tr>
+    <tr><td class="mono"><b>TON · TOF · RTO · RES</b></td><td><a href="https://www.youtube.com/watch?v=yZ3ksieufvY" target="_blank">Timers TON TOF RTO 🟢</a> · <a href="https://www.youtube.com/watch?v=-TY3NG71s0o" target="_blank">Full timers+counters 🟢</a> · <a href="https://www.youtube.com/playlist?list=PLUi5cdVq3wTCDp5XNiRFd7T8vyQTWKCso" target="_blank">Timer/counter playlist 🟢</a></td><td><a href="https://control.com/technical-articles/understanding-plc-program-commands-timers/" target="_blank">control.com timers 🟢</a> · <a href="https://instrumentationtools.com/timer-in-studio-5000/" target="_blank">instrumentationtools 🟢</a></td></tr>
+    <tr><td class="mono"><b>CTU · CTD</b></td><td><a href="https://www.youtube.com/watch?v=66xvSoXh1g0" target="_blank">SolisPLC CTU 🟢</a></td><td>RM003 ch.2</td></tr>
+    <tr><td class="mono"><b>EQU NEQ LES GRT LEQ GEQ LIM MEQ</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+compare+instructions+EQU+GRT+LIM" target="_blank">Compare instructions 🟡</a></td><td>RM003 ch.4</td></tr>
+    <tr><td class="mono"><b>MOV · COP · CPS · CLR · FLL</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+MOV+COP+CPS+instruction" target="_blank">MOV / COP 🟡</a></td><td>RM003 ch.6</td></tr>
+    <tr><td class="mono"><b>Math: ADD SUB MUL DIV CPT MOD SQR</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+CPT+compute+math+instructions" target="_blank">CPT math 🟡</a></td><td>RM003 ch.5</td></tr>
+    <tr><td class="mono"><b>Analog scaling (SCP → CPT)</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+analog+input+scaling+CPT" target="_blank">Scaling with CPT 🟡</a></td><td><a href="https://www.google.com/search?q=studio+5000+scale+analog+CPT+formula" target="_blank">Scaling formula 🟡</a></td></tr>
+    <tr><td class="mono"><b>JSR · RET · SBR (with parameters)</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+JSR+with+parameters+welcher" target="_blank">JSR w/ params 🟡</a></td><td>RM003 ch.10</td></tr>
+    <tr><td class="mono"><b>JMP · LBL · MCR</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+JMP+LBL+MCR+instruction" target="_blank">JMP LBL MCR 🟡</a></td><td>RM003 ch.10</td></tr>
+    <tr><td class="mono"><b>FAL · FSC (file/array)</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+FAL+instruction+welcher" target="_blank">FAL 🟡</a></td><td>RM003 ch.7</td></tr>
+    <tr><td class="mono"><b>FIFO (FFL/FFU) · LIFO (LFL/LFU)</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+FIFO+FFL+FFU+instruction" target="_blank">FIFO / LIFO 🟡</a></td><td>RM003 ch.8</td></tr>
+    <tr><td class="mono"><b>SQO · SQI · SQC</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+SQO+sequencer+welcher" target="_blank">SQO sequencer 🟡</a></td><td>RM003 ch.9</td></tr>
+    <tr><td class="mono"><b>Indirect addressing tag[index]</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+indirect+addressing+welcher" target="_blank">Indirect addressing 🟡</a></td><td>RM003</td></tr>
+    <tr><td class="mono"><b>Strings: FIND MID CONCAT STOD</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+string+instructions+CONCAT" target="_blank">String instructions 🟡</a></td><td>RM003 ASCII/String</td></tr>
+    <tr><td class="mono"><b>PID / PIDE</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+PIDE+instruction+tuning" target="_blank">PIDE tuning 🟡</a></td><td><a href="https://www.google.com/search?q=1756-RM006+process+control+PIDE+pdf+rockwell" target="_blank">1756-RM006 🟡</a></td></tr>
+    <tr><td class="mono"><b>MSG</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+MSG+instruction+between+two+plcs+welcher" target="_blank">MSG between PLCs 🟡</a></td><td>RM003 MSG ch.</td></tr>
+    <tr><td class="mono"><b>GSV / SSV</b></td><td><a href="https://www.youtube.com/results?search_query=studio+5000+GSV+SSV+wallclocktime" target="_blank">GSV / SSV 🟡</a></td><td>RM003 I/O ch.</td></tr>
+  </table></div>
+
+  <h3>// Step 4 — Advanced: UDT · AOI · state machine</h3>
+  <div class="tblwrap"><table class="filterable">
+    <tr><th>Topic</th><th>🎬 Video</th><th>📄 Document</th></tr>
+    <tr><td><b>UDT design</b></td><td><a href="https://www.youtube.com/watch?v=UxE8Cc-VRX0" target="_blank">UDT usage guide 🟢</a></td><td><a href="https://industrialmonitordirect.com/blogs/knowledgebase/add-on-instructions-in-studio-5000-configuration-guide" target="_blank">UDT+AOI strategy 🟢</a></td></tr>
+    <tr><td><b>AOI development</b></td><td><a href="https://www.youtube.com/watch?v=S5KBwyZubSw" target="_blank">SolisPLC AOI tutorial 🟢</a> · <a href="https://www.youtube.com/watch?v=xfrPKloN9l0" target="_blank">Import an AOI 🟢</a></td><td><a href="https://www.solisplc.com/tutorials/add-on-instructions-programming-aoi-rslogix-studio-5000-plc-programming-tutorial-example-logic" target="_blank">SolisPLC written AOI 🟢</a></td></tr>
+    <tr><td>State machine / step sequence</td><td><a href="https://www.youtube.com/results?search_query=plc+state+machine+ladder+logic+studio+5000" target="_blank">State machine ladder 🟡</a></td><td><a href="https://www.google.com/search?q=plctalk+state+machine+ladder+step+sequence" target="_blank">PLCTalk threads 🟡</a></td></tr>
+    <tr><td>Fault handling / first-out</td><td><a href="https://www.youtube.com/results?search_query=plc+first+out+fault+capture+ladder" target="_blank">First-out capture 🟡</a></td><td><a href="https://www.google.com/search?q=studio+5000+GSV+major+fault+handling" target="_blank">GSV fault codes 🟡</a></td></tr>
+    <tr><td>Pro AOI libraries to study</td><td>—</td><td><a href="https://www.google.com/search?q=rockwell+sample+code+library" target="_blank">Sample code 🟡</a> · <a href="https://www.google.com/search?q=rockwell+process+library+plantpax+download" target="_blank">PlantPAx library 🟡</a></td></tr>
+  </table></div>
+
+  <h3>// Step 5 — Communications</h3>
+  <div class="tblwrap"><table class="filterable">
+    <tr><th>Topic</th><th>🎬 Video</th><th>📄 Document</th></tr>
+    <tr><td>EtherNet/IP: implicit vs explicit · RPI</td><td><a href="https://www.youtube.com/results?search_query=ethernet+ip+implicit+explicit+RPI+explained" target="_blank">EtherNet/IP explained 🟡</a></td><td><a href="https://www.google.com/search?q=ENET-UM001+ethernet+ip+user+manual+pdf" target="_blank">ENET-UM001 🟡</a></td></tr>
+    <tr><td><b>Produced / Consumed tags</b></td><td><a href="https://onlineplcsupport.com/studio-5000-produced-and-consumed-set-up/" target="_blank">Welcher 4-video setup 🟢</a></td><td><a href="https://industrialmonitordirect.com/blogs/knowledgebase/adding-producedconsumed-tags-to-online-compactlogix-l30-plcs-running-studio-5000-v30" target="_blank">P/C vs MSG rules 🟢</a></td></tr>
+    <tr><td>PLC ↔ VFD (add-on profile, datalinks)</td><td><a href="https://www.youtube.com/results?search_query=powerflex+525+add+on+profile+datalinks+studio+5000" target="_blank">PF525 datalinks 🟡</a></td><td>520-UM001</td></tr>
+    <tr><td>Modbus via gateway / MSG</td><td><a href="https://www.youtube.com/results?search_query=controllogix+modbus+tcp+gateway" target="_blank">Modbus TCP ↔ Logix 🟡</a></td><td>Your Teltonika / USR-W610 notes</td></tr>
+    <tr><td>Wireshark + CIP</td><td><a href="https://www.youtube.com/results?search_query=wireshark+ethernet+ip+cip+analysis" target="_blank">Wireshark CIP 🟡</a></td><td><a href="https://www.google.com/search?q=ENET-AP001+ethernet+design+considerations+pdf" target="_blank">ENET-AP001 🟡</a></td></tr>
+  </table></div>
+
+  <h3>// Step 6 — HMI / FactoryTalk View</h3>
+  <div class="tblwrap"><table class="filterable">
+    <tr><th>Topic</th><th>🎬 Video</th><th>📄 Document</th></tr>
+    <tr><td>FTView ME first project</td><td><a href="https://www.youtube.com/results?search_query=factorytalk+view+me+tutorial+beginner+solisplc" target="_blank">ME beginner tutorial 🟡</a></td><td><a href="https://www.solisplc.com/tutorials" target="_blank">SolisPLC tutorials 🟢</a></td></tr>
+    <tr><td>FTView SE architecture</td><td><a href="https://www.youtube.com/results?search_query=factorytalk+view+se+distributed+application+setup" target="_blank">SE distributed setup 🟡</a></td><td><a href="https://www.google.com/search?q=factorytalk+view+SE+user+manual+pdf+rockwell" target="_blank">SE user manual 🟡</a></td></tr>
+    <tr><td>Alarms: ALMD / FTAE</td><td><a href="https://www.youtube.com/results?search_query=studio+5000+ALMD+tag+based+alarms+factorytalk" target="_blank">ALMD alarms 🟡</a></td><td><a href="https://www.google.com/search?q=factorytalk+alarms+and+events+manual+pdf" target="_blank">FTAE manual 🟡</a></td></tr>
+    <tr><td>PanelView 800 (CCW)</td><td><a href="https://www.youtube.com/results?search_query=panelview+800+ccw+tutorial+automation+blog" target="_blank">PV800 in CCW 🟡</a></td><td><a href="https://theautomationblog.com" target="_blank">Automation Blog 🟢</a></td></tr>
+  </table></div>
+
+  <h3>// Step 7 — Expert</h3>
+  <div class="tblwrap"><table class="filterable">
+    <tr><th>Topic</th><th>🎬 Video</th><th>📄 Document</th></tr>
+    <tr><td>GuardLogix / safety task</td><td><a href="https://www.youtube.com/results?search_query=guardlogix+safety+task+programming+tutorial" target="_blank">GuardLogix programming 🟡</a></td><td><a href="https://www.google.com/search?q=1756-RM095+guardlogix+safety+reference+manual+pdf" target="_blank">1756-RM095 🟡</a></td></tr>
+    <tr><td>Motion / Kinetix (MSO MAM MAJ)</td><td><a href="https://www.youtube.com/results?search_query=studio+5000+motion+MAM+MAJ+kinetix+tutorial" target="_blank">Motion tutorial 🟡</a></td><td><a href="https://www.google.com/search?q=MOTION-UM003+rockwell+pdf" target="_blank">MOTION-UM003 🟡</a></td></tr>
+    <tr><td>PlantPAx / ISA-88</td><td><a href="https://www.youtube.com/results?search_query=plantpax+process+library+overview" target="_blank">PlantPAx overview 🟡</a></td><td><a href="https://www.google.com/search?q=PROCES-RM+plantpax+reference+manual+pdf" target="_blank">PROCES-RM 🟡</a></td></tr>
+    <tr><td>Redundancy</td><td><a href="https://www.youtube.com/results?search_query=controllogix+redundancy+setup" target="_blank">Redundancy setup 🟡</a></td><td><a href="https://www.google.com/search?q=controllogix+redundancy+user+manual+pdf" target="_blank">Redundancy manual 🟡</a></td></tr>
+  </table></div>
+</section>
+
+<!-- ================= SCHEDULE ================= -->
+<section id="schedule">
+  <h2><span class="tag">TIME</span> STUDY SCHEDULES</h2>
+  <p class="note">Target = employable Studio 5000 programmer (end of Phase 7). "Your timeline" accounts for existing 1–2 yrs AB field experience.</p>
+  <div class="tblwrap"><table>
+    <tr><th>Plan</th><th>Weekly hrs</th><th>True beginner</th><th>Your timeline</th></tr>
+    <tr><td class="mono">2 hr/day</td><td>14</td><td>34–40 weeks</td><td><b style="color:var(--green)">16–20 weeks</b></td></tr>
+    <tr><td class="mono">4 hr/day</td><td>28</td><td>18–22 weeks</td><td><b style="color:var(--green)">9–11 weeks</b></td></tr>
+    <tr><td class="mono">6 hr/day</td><td>42</td><td>12–14 weeks</td><td><b style="color:var(--green)">6–8 weeks</b></td></tr>
+  </table></div>
+  <p class="note" style="margin-top:12px"><b style="color:var(--txt)">Daily template (2 hr):</b> 30 min video/manual → 60 min hands-on in Echo/CCW → 20 min notes → 10 min PLCTalk/r/PLC.
+  <br><b style="color:var(--txt)">Weekly:</b> 1 mini-project + 1 self-quiz + answer 1 forum question yourself (teaching = fastest learning).</p>
+</section>
+
+<!-- ================= MASTER TABLE ================= -->
+<section id="master">
+  <h2><span class="tag blue">MAP</span> MASTER TABLE</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Phase</th><th>Diff.</th><th>Time (you)</th><th>Best free resource</th><th>Backup</th><th>Practice</th><th>Project</th></tr>
+    <tr><td>1 Fundamentals</td><td class="diff">★</td><td>3 d</td><td>RealPars YT</td><td>Tim Wilborne</td><td>I/O list exercise</td><td>Start/stop wiring on paper</td></tr>
+    <tr><td>2 Electrical</td><td class="diff">★</td><td>4 d</td><td>Tim Wilborne YT</td><td>RealPars</td><td>Relay→ladder conversion</td><td>Star-delta ladder</td></tr>
+    <tr><td>3 Studio basics</td><td class="diff">★★</td><td>1.5 wk</td><td>Welcher playlist</td><td>1756-PM001</td><td>Rebuild tube-burst structure</td><td>Project skeleton in Echo</td></tr>
+    <tr><td>4 Instructions</td><td class="diff">★★★</td><td>4 wk</td><td>1756-RM003 + Welcher</td><td>PLC Fiddle</td><td>Gotcha notes per group</td><td>FIFO batch queue</td></tr>
+    <tr><td>5 Advanced</td><td class="diff">★★★★</td><td>3 wk</td><td>PlantPAx AOIs (study)</td><td>1756-PM010</td><td>Sequence→state machine</td><td>Valve + Motor AOI</td></tr>
+    <tr><td>6 Comms</td><td class="diff">★★★★</td><td>2.5 wk</td><td>ENET-UM001</td><td>PLCTalk</td><td>Wireshark CIP capture</td><td>Prod/Cons + MSG</td></tr>
+    <tr><td>7 HMI/SCADA</td><td class="diff">★★★</td><td>3 wk</td><td>SolisPLC FTView</td><td>Welcher FTView</td><td>Alarm config</td><td>Full ME app for burst tester</td></tr>
+    <tr><td>8 Networks</td><td class="diff">★★</td><td>1 wk</td><td>ENET-AP001</td><td>Wireshark docs</td><td>Decode Forward Open</td><td>Stratix/VLAN design doc</td></tr>
+    <tr><td>9 Projects</td><td class="diff">★★★★</td><td>6 wk</td><td>Sample code library</td><td>Factory I/O (paid)</td><td>FAT documents</td><td>9 projects</td></tr>
+    <tr><td>10 Expert</td><td class="diff">★★★★★</td><td>ongoing</td><td>1756-RM095 / PROCES-RM</td><td>ISA summaries</td><td>Safety signature exercise</td><td>GuardLogix demo</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section id="checklist">
+  <h2><span class="tag green">TRACK</span> PROGRESS CHECKLIST</h2>
+  <p class="note">Ticks save automatically in this browser (localStorage). Same device + browser = progress kept.</p>
+  <div class="barwrap"><div id="bar"></div></div>
+  <div id="checks"></div>
+</section>
+
+</main>
+
+<footer>
+  S5K://MAX &nbsp;·&nbsp; built July 2026 &nbsp;·&nbsp; verified links marked 🟢 &nbsp;·&nbsp; host on GitHub Pages: repo → Settings → Pages → main branch → /root
+</footer>
+
+<script>
+/* phase accordion */
+function tog(btn){btn.parentElement.classList.toggle('open')}
+
+/* filter */
+function filterRows(q){
+  q=q.trim().toLowerCase();
+  document.querySelectorAll('table.filterable tr').forEach(function(tr,i){
+    if(tr.querySelector('th'))return;
+    tr.classList.toggle('hideRow', q && !tr.textContent.toLowerCase().includes(q));
+  });
+}
+
+/* checklist */
+var ITEMS=[
+ ["SETUP","CCW Standard installed + Micro850 simulator working"],
+ ["SETUP","30-day TA obtained (Studio 5000 Full + Emulate + Echo)"],
+ ["SETUP","FactoryTalk Echo controller created, blank project downloaded"],
+ ["SETUP","FTView ME demo installed"],
+ ["SETUP","Bookmarked: RM003, PM001, ENET-UM001"],
+ ["P1-2","Can explain scan cycle, sinking/sourcing, 4-20mA live-zero"],
+ ["P1-2","Can read a motor starter drawing and convert to ladder"],
+ ["P3","Create project, configure I/O tree, set task types"],
+ ["P3","Built one UDT + alias tags; controller vs program scope clear"],
+ ["P3","Comfortable with online edits (pending / test / assemble)"],
+ ["P4","XIC / XIO / OTE / OTL / OTU / ONS"],
+ ["P4","TON / TOF / RTO"],
+ ["P4","CTU / CTD / RES"],
+ ["P4","MOV / COP / CPS / CLR / FLL"],
+ ["P4","LIM / LES / GRT / EQU / NEQ / GEQ / LEQ"],
+ ["P4","CPT + math instructions"],
+ ["P4","JSR / RET / JMP / LBL / MCR"],
+ ["P4","FAL / FSC"],
+ ["P4","FFL / FFU / LFL / LFU (FIFO / LIFO)"],
+ ["P4","SQO / SQI / SQC"],
+ ["P4","String instructions"],
+ ["P4","PID / PIDE tuned on a simulated tank"],
+ ["P4","MSG read/write between two controllers"],
+ ["P4","GSV / SSV (WallClockTime + module fault)"],
+ ["P5","UDT designed with packing/naming rules"],
+ ["P5","Valve AOI built + versioned"],
+ ["P5","Motor AOI built + versioned"],
+ ["P5","State machine with first-out fault capture"],
+ ["P5","Startup / shutdown sequence with permissives"],
+ ["P6","Explain implicit vs explicit, RPI, connection limits"],
+ ["P6","Produced/Consumed pair working"],
+ ["P6","PowerFlex add-on profile + datalinks configured"],
+ ["P6","Wireshark: identified Class 1 vs Class 3 traffic"],
+ ["P7","ME app: navigation, parameter files, global objects"],
+ ["P7","Tag-based alarms (ALMD) + alarm display"],
+ ["P7","SE architecture explained (HMI server / clients / Linx)"],
+ ["P8-9","VLAN + IGMP design for an EtherNet/IP cell"],
+ ["P8-9","5 of 9 projects completed with FAT docs"],
+ ["P10","GuardLogix demo: dual-channel E-stop + gate logic"],
+ ["P10","ISA-88 model mapped to your Castrol batch work"],
+ ["P10","ISA-18.2 alarm philosophy summary written"],
+ ["P10","Motion concepts: MSO / MAM / MAJ explained"]
+];
+var KEY='s5k_progress_v1';
+var saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+var wrap=document.getElementById('checks');
+var lastGroup='';
+ITEMS.forEach(function(it,i){
+  if(it[0]!==lastGroup){
+    lastGroup=it[0];
+    var h=document.createElement('h3');h.textContent='// '+it[0];wrap.appendChild(h);
+  }
+  var l=document.createElement('label');l.className='check';
+  var c=document.createElement('input');c.type='checkbox';c.checked=!!saved[i];
+  c.addEventListener('change',function(){saved[i]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};updateBar()});
+  var s=document.createElement('span');s.textContent=it[1];
+  l.appendChild(c);l.appendChild(s);wrap.appendChild(l);
+});
+function updateBar(){
+  var done=0;ITEMS.forEach(function(_,i){if(saved[i])done++});
+  var pct=Math.round(done/ITEMS.length*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('progressPill').textContent=pct+'% DONE';
+}
+updateBar();
+</script>
+</body>
+</html>
